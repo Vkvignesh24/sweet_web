@@ -1,0 +1,10 @@
+.page-contact {
+  min-width: 0;
+}
+
+.page-contact .checkout-grid > div {
+  align-self: start;
+}
+.page-contact .panel a {
+  overflow-wrap: anywhere;
+}

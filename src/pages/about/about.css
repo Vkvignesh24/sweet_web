@@ -1,0 +1,10 @@
+.page-about {
+  min-width: 0;
+}
+
+.page-about .story-inner {
+  align-items: center;
+}
+.page-about .about-img {
+  border-radius: 22px;
+}

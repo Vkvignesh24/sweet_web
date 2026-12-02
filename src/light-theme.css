@@ -1,0 +1,252 @@
+:root {
+  --green: #285735;
+  --dark: #20372a;
+  --orange: #aa4a16;
+  --muted: #586153;
+  --line: #e2dfd1;
+  --cream: #fcfaf4;
+  --soft: #e8efdd;
+  --shadow: 0 8px 26px #4334160b;
+  background: var(--cream);
+  color: var(--dark);
+}
+:root,
+h1,
+h2,
+h3,
+h4,
+.brand {
+  font-family: 'DM Sans Variable', system-ui, sans-serif;
+}
+body {
+  background: var(--cream);
+}
+.announcement {
+  background: #2c5635;
+  color: #fffcef;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.035em;
+  padding: 7px 12px;
+}
+.header,
+.bottom-nav {
+  background: #fffef9;
+  border-color: var(--line);
+}
+.nav {
+  height: 72px;
+}
+.brand,
+.brand small {
+  color: #23552c;
+}
+.brand small {
+  text-align: left;
+}
+.brand img {
+  width: 42px;
+  height: 42px;
+}
+.nav-links a {
+  font-size: 14px;
+}
+.nav-links a.active {
+  color: #1d4727;
+  text-decoration-color: #426f3d;
+}
+.count {
+  background: #b54e24;
+}
+.btn:not(.outline):not(.danger) {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fffdf4;
+}
+.btn:not(.outline):not(.danger):hover:not(:disabled) {
+  background: #1c4629;
+  border-color: #1c4629;
+  color: white;
+}
+.btn.outline {
+  background: #fffdf8;
+  color: #2e5231;
+  border-color: #9aa986;
+}
+.btn.outline:hover:not(:disabled) {
+  background: #edf2e3;
+  color: #1c4629;
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #a8501c;
+  outline-offset: 2px;
+}
+.text-link,
+.eyebrow,
+.tag,
+.price {
+  color: var(--green);
+}
+.panel {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.page-title {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.page-title h1,
+.policy-layout h1,
+.auth-form h1 {
+  color: #1c3827;
+  letter-spacing: -0.05em;
+}
+.summary {
+  border-top: 3px solid #688051;
+}
+.payment-option,
+.filter-choice.on,
+.variant.on {
+  background: #eef3e4;
+  color: #355735;
+  border-color: #bbcca8;
+}
+.state.empty,
+.empty {
+  background: #f6f4e9;
+  border-color: #dadfcb;
+}
+.toast {
+  background: #244a2f;
+  color: #fff;
+  border-color: #365a37;
+}
+.auth-art {
+  background:
+    linear-gradient(0deg, #fbf5e9f2, #fbf5e9ad),
+    url('/images/editorial-kitchen.webp') center/cover;
+  color: var(--dark);
+}
+.auth-art p,
+.auth-art .eyebrow {
+  color: #374c35;
+}
+.product-card .ribbon {
+  background: #fae4c4;
+  color: #79411a;
+}
+.product-card .product-body h3 {
+  min-height: 1.3em;
+  color: #223b28;
+}
+.product-body .bn-price-row {
+  margin-top: auto;
+}
+.product-body .btn.outline {
+  margin-top: 4px;
+}
+.product-card .product-body .tag {
+  color: #576344;
+}
+.bn-stock {
+  color: #45593e;
+}
+.product-card .product-body .btn:disabled {
+  opacity: 0.8;
+}
+footer {
+  background: #eaf0df;
+  color: #29412e;
+  border-top: 1px solid #d7dec9;
+}
+footer .brand,
+footer .brand small,
+footer .footer-grid h4 {
+  color: #2d5132;
+}
+footer p,
+footer small,
+footer .footer-bottom {
+  color: #4c604c;
+}
+footer .brand img {
+  padding: 0;
+  background: transparent;
+}
+.footer-bottom {
+  border-color: #cdd8c1;
+}
+.route-enter {
+  min-height: 45vh;
+  animation: store-page 0.24s ease-out;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 10px;
+  z-index: 200;
+  padding: 12px;
+  background: #fffdf8;
+  border: 2px solid #54713f;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 8px;
+}
+@keyframes store-page {
+  from {
+    opacity: 0.86;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .nav {
+    height: 62px;
+  }
+  .nav-links.open {
+    background: #fffdf8;
+  }
+  .bottom-nav a.active {
+    color: #26532e;
+  }
+}
+@media (max-width: 600px) {
+  .brand {
+    font-size: 23px;
+  }
+  .brand small {
+    font-size: 15px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .announcement {
+    font-size: 11px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

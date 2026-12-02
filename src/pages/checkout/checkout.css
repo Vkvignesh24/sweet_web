@@ -1,0 +1,13 @@
+.page-checkout {
+  min-width: 0;
+}
+
+.page-checkout .checkout-grid {
+  align-items: start;
+}
+.page-checkout .field {
+  min-width: 0;
+}
+.page-checkout .summary {
+  max-width: 100%;
+}

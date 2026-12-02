@@ -1,0 +1,323 @@
+.pantry-hero {
+  background: #fbf5e9;
+}
+.pantry-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pantry-photo,
+.pantry-photo::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.pantry-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: pantry-image 0.52s ease-out;
+}
+.pantry-photo::after {
+  content: '';
+  z-index: auto;
+  background: linear-gradient(
+    90deg,
+    #fff8eae8 0%,
+    #fff8eacc 28%,
+    #fff8ea60 46%,
+    transparent 60%
+  );
+}
+.pantry-split .pantry-photo {
+  left: 42%;
+}
+.pantry-split .pantry-photo::after {
+  background: linear-gradient(90deg, #fbf5e9, transparent 37%);
+}
+.pantry-inner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(400px, 32vw, 560px);
+  padding-block: clamp(32px, 4vw, 64px);
+}
+.pantry-copy {
+  max-width: 50%;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  animation: bn-enter 0.38s ease-out;
+}
+.pantry-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  color: #444a29;
+  background: #f4e6c8;
+  border-radius: 30px;
+  padding: 7px 11px;
+}
+.pantry-copy h1 {
+  font-size: clamp(44px, 4.6vw, 80px);
+  line-height: 1.01;
+  letter-spacing: -0.064em;
+  color: #17321f;
+  text-wrap: balance;
+}
+.pantry-copy h1 em,
+.home-page h2 em {
+  color: #aa4a16;
+}
+.pantry-copy p {
+  max-width: 42ch;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.58;
+  color: #3d4639;
+}
+.pantry-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.pantry-actions .btn {
+  border-radius: 99px;
+  padding-inline: 22px;
+  min-height: 46px;
+}
+.pantry-strip {
+  background: #fffaf1;
+  border-block: 1px solid #e7ddcb;
+}
+.pantry-strip-inner,
+.pantry-strip ul,
+.pantry-strip li,
+.pantry-controls {
+  display: flex;
+  align-items: center;
+}
+.pantry-strip-inner {
+  justify-content: space-between;
+  gap: 16px;
+}
+.pantry-strip ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  gap: clamp(18px, 4vw, 72px);
+}
+.pantry-strip li {
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #374637;
+}
+.pantry-strip li svg {
+  color: #537949;
+  stroke-width: 1.6;
+}
+.pantry-controls {
+  gap: 6px;
+}
+.pantry-controls span {
+  font-size: 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #53624c;
+}
+.pantry-controls button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 44px;
+  color: #314f35;
+}
+.pantry-controls button:hover {
+  background: #efe9d9;
+}
+.home-page .bn-section {
+  padding-block: clamp(32px, 3.6vw, 58px);
+}
+.bn-bento {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 20px);
+}
+.bn-bento .bn-category {
+  grid-column: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #fbf0df;
+  border: 1px solid #e8ddcb;
+  border-radius: 16px;
+  min-height: 0;
+}
+.bn-bento .bn-category img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.7;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 56%;
+}
+.bn-bento .bn-category > div {
+  position: relative;
+  padding: 14px 45px 15px 15px;
+  gap: 2px;
+  flex: 1;
+}
+.bn-category small {
+  font-size: 12px;
+  color: #60664e;
+}
+.bn-category-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #e4dbc7;
+}
+.bn-story {
+  background: linear-gradient(104deg, #e9efda, #f4f5e9 65%, #e6edd2);
+}
+.bn-story-photo {
+  max-width: 485px;
+  justify-self: center;
+}
+.bn-section-heading > div > svg {
+  height: 17px;
+}
+.bn-section-heading h2,
+.bn-story h2 {
+  color: #1c4126;
+}
+@keyframes pantry-image {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 1000px) {
+  .pantry-copy h1 {
+    font-size: clamp(38px, 5.2vw, 52px);
+  }
+  .pantry-inner {
+    min-height: 355px;
+  }
+  .bn-bento .bn-category > div {
+    padding: 11px;
+  }
+  .bn-category-arrow {
+    display: none;
+  }
+  .bn-bento .bn-category img {
+    aspect-ratio: 1.32;
+  }
+}
+@media (max-width: 700px) {
+  .pantry-frame {
+    display: flex;
+    flex-direction: column;
+    background: #fff6e5;
+  }
+  .pantry-inner {
+    order: 0;
+    min-height: 0;
+    padding-block: 26px 0;
+  }
+  .pantry-copy {
+    max-width: 100%;
+    gap: 12px;
+  }
+  .pantry-copy h1 {
+    font-size: clamp(39px, 8.8vw, 57px);
+  }
+  .pantry-copy p {
+    max-width: 44ch;
+  }
+  .pantry-actions .btn {
+    min-height: 44px;
+    padding-inline: 17px;
+  }
+  .pantry-photo,
+  .pantry-split .pantry-photo {
+    position: relative;
+    inset: auto;
+    order: 1;
+    z-index: 0;
+    height: clamp(160px, 42vw, 245px);
+  }
+  .pantry-photo img {
+    object-position: 88% 67%;
+  }
+  .pantry-photo::after,
+  .pantry-split .pantry-photo::after {
+    background: linear-gradient(#fff6e5, transparent 30%);
+  }
+  .pantry-strip-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .pantry-strip ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 5px;
+    padding: 10px 0;
+  }
+  .pantry-strip li {
+    font-size: 11px;
+    line-height: 1.25;
+    gap: 5px;
+  }
+  .pantry-strip li svg {
+    width: 17px;
+  }
+  .pantry-controls {
+    gap: 0;
+  }
+  .pantry-controls button {
+    width: 30px;
+  }
+  .bn-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bn-bento .bn-category:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+  }
+  .bn-bento .bn-category:last-child:nth-child(odd) img {
+    height: 100px;
+  }
+  .bn-bento .bn-category > div {
+    padding: 12px 30px 12px 12px;
+  }
+  .bn-category-arrow {
+    display: grid;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+  }
+  .bn-category-arrow svg {
+    width: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pantry-photo img,
+  .pantry-copy {
+    animation: none;
+  }
+}

@@ -1,0 +1,10 @@
+.page-policies {
+  min-width: 0;
+}
+
+.page-policies .policy-layout article {
+  overflow-wrap: anywhere;
+}
+.page-policies .policy-layout h1 {
+  line-height: 1.2;
+}

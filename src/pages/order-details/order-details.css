@@ -1,0 +1,74 @@
+.page-order-details {
+  min-width: 0;
+}
+.page-order-details .order-totals {
+  background: #f6f7f0;
+  padding: 16px;
+  border-radius: 12px;
+}
+.page-order-details .cart-line > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page-order-details .cart-line small {
+  line-height: 1.5;
+}
+.page-order-details .cart-line {
+  align-items: start;
+}
+.page-order-details .cart-line img {
+  border-radius: 10px;
+  background: #f6f1e7;
+}
+.page-order-details .cart-line p {
+  font-size: 13px;
+  margin: 4px 0;
+}
+.page-order-details .order-totals {
+  border: 1px solid #e0e7d9;
+}
+.page-order-details .panel .row:has(button) {
+  flex-wrap: wrap;
+}
+.page-order-details .panel .row:has(button) .btn {
+  flex: 1;
+  min-width: 120px;
+}
+.page-order-details .bn-order-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #f7f5ee;
+  padding: 14px;
+  border-radius: 12px;
+}
+.bn-order-progress > div {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+  color: #7e8177;
+  font-size: 12px;
+}
+.bn-order-progress > div > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e8e6dc;
+}
+.bn-order-progress > div.complete {
+  color: #4c6c41;
+}
+.bn-order-progress > div.complete > span {
+  background: #dce8d0;
+  color: #35542c;
+}
+.bn-order-progress > p {
+  grid-column: 1/-1;
+}
+.page-order-details .order-totals {
+  background: #f1f4e9;
+  border-color: #e5e9d8;
+}

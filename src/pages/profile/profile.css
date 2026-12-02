@@ -1,0 +1,10 @@
+.page-profile {
+  min-width: 0;
+}
+
+.page-profile .account-links > a {
+  min-width: 0;
+}
+.page-profile .panel p {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,11 @@
+.page-cart {
+  min-width: 0;
+}
+
+.page-cart .cart-line > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page-cart .line-end {
+  align-self: start;
+}

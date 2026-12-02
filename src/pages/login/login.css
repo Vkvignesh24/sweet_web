@@ -1,0 +1,10 @@
+.page-login {
+  min-width: 0;
+}
+
+.page-login .auth-form {
+  min-width: 0;
+}
+.page-login .auth-form input {
+  min-height: 46px;
+}
