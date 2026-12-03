@@ -140,23 +140,16 @@ function Story({ s }) {
 }
 function Products({ all, catalog, categories }) {
   const [filter, setFilter] = useState('all');
-  const best = all.filter((p) => p.bestSeller);
-  const pool =
+  const pool = (
     filter === 'all'
-      ? best.length
-        ? best
-        : all
-      : all.filter((p) => String(p.category) === filter);
+      ? [...all]
+      : all.filter((p) => String(p.category) === filter)
+  ).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   return (
     <Reveal className="wrap bn-section bn-featured">
-      <Heading
-        first={best.length ? 'Our Best' : 'Discover Our'}
-        accent={best.length ? 'Sellers' : 'Products'}
-        to={best.length ? '/best-sellers' : '/products'}
-        label="View collection"
-      />
-      <div className="bn-tabs" aria-label="Filter featured products">
-        {[{ _id: 'all', name: 'All favourites' }, ...categories].map((c) => (
+      <Heading first="Our" accent="Products" to="/products" label="View all" />
+      <div className="bn-tabs" aria-label="Filter products">
+        {[{ _id: 'all', name: 'All products' }, ...categories].map((c) => (
           <button
             key={c._id}
             type="button"
@@ -172,11 +165,6 @@ function Products({ all, catalog, categories }) {
           <ProductGrid items={pool.slice(0, 4)} />
         </div>
       </State>
-      <div className="bn-center">
-        <Link className="btn outline" to="/products">
-          Explore all products <ArrowRight size={17} />
-        </Link>
-      </div>
     </Reveal>
   );
 }
@@ -185,17 +173,9 @@ function Combos({ s, data }) {
     <Reveal className="wrap bn-section bn-last">
       <div className="bn-combo-banner">
         <div>
-          <span className="bn-kicker">
-            <ShoppingBag size={16} /> BETTER TOGETHER
-          </span>
           <h2>
-            Everyday favourites.
-            <br />
-            <em>One thoughtful pack.</em>
+            Combo <em>packs</em>
           </h2>
-          <p>
-            Discover single products and curated combinations for your home.
-          </p>
           <Link className="btn bn-primary" to="/combos">
             Explore combo packs <ArrowRight size={17} />
           </Link>
@@ -218,9 +198,7 @@ function Combos({ s, data }) {
       )}
       <div className="bn-faq">
         <div>
-          <span className="eyebrow">Here to help</span>
-          <h2>Good to know.</h2>
-          <p>Simple shopping, from our store to your home.</p>
+          <h2>Questions?</h2>
           <Link className="text-link" to="/contact">
             Get in touch <ArrowRight size={16} />
           </Link>

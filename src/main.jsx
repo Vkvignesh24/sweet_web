@@ -10,6 +10,7 @@ import {
   Route,
   Link,
   NavLink,
+  Navigate,
   useLocation,
   useNavigate,
   useParams,
@@ -21,9 +22,6 @@ import {
   Heart,
   Menu,
   X,
-  Home as HomeIcon,
-  Grid2X2,
-  Boxes,
   ChevronDown,
   ArrowRight,
   Mail,
@@ -56,6 +54,7 @@ import './style.css';
 import './refresh.css';
 import '@fontsource-variable/dm-sans/wght.css';
 import './light-theme.css';
+import { MobileMenu } from './mobile-menu';
 function Header() {
   const { cart, wishlist, settings, data } = useShop(),
     [menu, setMenu] = useState(false),
@@ -99,7 +98,7 @@ function Header() {
           <Link to="/" aria-label="Barathi Nutrition home">
             <Brand />
           </Link>
-          <nav className={'nav-links ' + (menu ? 'open' : '')}>
+          <nav className="nav-links" aria-label="Main navigation">
             <NavLink to="/" end>
               Home
             </NavLink>
@@ -119,12 +118,8 @@ function Header() {
               </div>
             </div>
             <NavLink to="/combos">Combo Packs</NavLink>
-            <NavLink to="/best-sellers">Best Sellers</NavLink>
             <NavLink to="/about">About Us</NavLink>
             <NavLink to="/contact">Contact</NavLink>
-            <NavLink className="mobile-wishlist" to="/wishlist">
-              Wishlist
-            </NavLink>
           </nav>
           <div className="nav-actions">
             <button
@@ -155,7 +150,11 @@ function Header() {
             >
               <UserRound size={22} />
             </Link>
-            <Link className="icon-btn" to="/cart" aria-label="Shopping bag">
+            <Link
+              className="icon-btn"
+              to="/cart"
+              aria-label={count ? `Cart, ${count} items` : 'Cart'}
+            >
               <ShoppingBag size={22} />
               {count > 0 && <span className="count">{count}</span>}
             </Link>
@@ -181,23 +180,7 @@ function Header() {
           </form>
         )}
       </header>
-      <nav className="bottom-nav">
-        {[
-          [HomeIcon, 'Home', '/'],
-          [Grid2X2, 'Shop', '/products'],
-          [Boxes, 'Combos', '/combos'],
-          [ShoppingBag, 'Bag', '/cart'],
-          [UserRound, 'Account', '/profile'],
-        ].map(([I, l, to]) => (
-          <NavLink key={to} to={to} end={to === '/'}>
-            <I size={21} />
-            <span>
-              {l}
-              {l === 'Bag' && count ? ` (${count})` : ''}
-            </span>
-          </NavLink>
-        ))}
-      </nav>
+      <MobileMenu open={menu} close={() => setMenu(false)} count={count} />
     </>
   );
 }
@@ -209,10 +192,6 @@ function Footer() {
       <div className="wrap footer-grid">
         <div className="stack">
           <Brand />
-          <p>
-            Traditional favourites and thoughtfully curated food for everyday
-            life.
-          </p>
           {s.email && (
             <a href={'mailto:' + s.email}>
               <Mail size={16} /> {s.email}
@@ -234,7 +213,6 @@ function Footer() {
           {[
             ['Products', '/products'],
             ['Combo packs', '/combos'],
-            ['Best sellers', '/best-sellers'],
             ['About us', '/about'],
             ['Contact', '/contact'],
           ].map(([l, t]) => (
@@ -302,7 +280,10 @@ function App() {
             <Route path="/products" element={<Listing />} />
             <Route path="/search" element={<Listing />} />
             <Route path="/combos" element={<Listing mode="combo" />} />
-            <Route path="/best-sellers" element={<Listing mode="best" />} />
+            <Route
+              path="/best-sellers"
+              element={<Navigate to="/products" replace />}
+            />
             <Route path="/category/:slug" element={<Listing />} />
             <Route path="/product/:slug" element={<Details type="single" />} />
             <Route path="/combo/:slug" element={<Details type="combo" />} />

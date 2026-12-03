@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, {
   createContext,
   useContext,
@@ -100,9 +101,9 @@ export function ShopProvider({ children }) {
     }
   }, [toast]);
   useEffect(() => {
-    let last = Date.now();
+    let last = 0;
     function refresh() {
-      if (document.visibilityState === 'visible' && Date.now() - last > 30000) {
+      if (document.visibilityState === 'visible' && Date.now() - last > 750) {
         last = Date.now();
         catalog.reload();
         settings.reload();
@@ -155,7 +156,7 @@ export function ShopProvider({ children }) {
         { ...item, quantity: Math.min(stock, 100, (old?.quantity || 0) + q) },
       ];
     });
-    setToast('Added to your bag');
+    setToast('Added to cart');
     return true;
   };
   const update = (item, qty) =>
@@ -198,6 +199,11 @@ export function ShopProvider({ children }) {
       {toast && (
         <div className="toast" role="status">
           {toast}
+          {toast === 'Added to cart' && (
+            <Link to="/cart" onClick={() => setToast('')}>
+              View cart
+            </Link>
+          )}
         </div>
       )}
     </Context.Provider>

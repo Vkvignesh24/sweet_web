@@ -279,3 +279,6 @@
     padding: 16px;
   }
 }
+.review-disclosure{margin-top:24px;scroll-margin-top:85px}
+.review-disclosure summary{cursor:pointer;font-weight:650}
+.review-disclosure[open] summary{margin-bottom:15px}

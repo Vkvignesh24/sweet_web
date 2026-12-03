@@ -30,7 +30,7 @@ function ListingContent({ mode = 'all' }) {
   const search = params.get('q') || '',
     cat = params.get('category') || '',
     type = mode === 'combo' ? 'combo' : params.get('type') || 'all',
-    sort = params.get('sort') || 'featured',
+    sort = params.get('sort') || 'new',
     max = params.get('max') || '',
     stock = params.get('stock') === '1';
   const set = (k, v) => {
@@ -50,16 +50,13 @@ function ListingContent({ mode = 'all' }) {
           .toLowerCase()
           .includes(search.toLowerCase())) &&
       (!max || (p.price > 0 && p.price <= Number(max) * 100)) &&
-      (!stock || p.stock > 0) &&
-      (mode !== 'best' || p.bestSeller)
+      (!stock || p.stock > 0)
   );
   if (sort === 'low')
     items.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
   if (sort === 'high') items.sort((a, b) => b.price - a.price);
-  if (sort === 'new')
+  if (!['high', 'low'].includes(sort))
     items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  if (sort === 'featured')
-    items.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   return (
     <main className="wrap section">
       <div className="crumb">
@@ -70,17 +67,8 @@ function ListingContent({ mode = 'all' }) {
         <div>
           <h1>
             {category?.name ||
-              (mode === 'combo'
-                ? 'Combo Packs'
-                : mode === 'best'
-                  ? 'Best Sellers'
-                  : 'Our Products')}
+              (mode === 'combo' ? 'Combo packs' : 'Our products')}
           </h1>
-          <p>
-            {mode === 'combo'
-              ? 'Thoughtfully combined favourites, all in one pack.'
-              : 'Explore traditional flour mixes, laddus, ready-mix podis and homemade masalas.'}
-          </p>
         </div>
         <Pic
           src={category ? categoryImage(category) : editorial.flour}
@@ -112,7 +100,6 @@ function ListingContent({ mode = 'all' }) {
           value={sort}
           onChange={(e) => set('sort', e.target.value)}
         >
-          <option value="featured">Featured</option>
           <option value="new">Newest</option>
           <option value="low">Price: low to high</option>
           <option value="high">Price: high to low</option>
@@ -210,7 +197,7 @@ function ListingContent({ mode = 'all' }) {
               checked={stock}
               onChange={(e) => set('stock', e.target.checked ? '1' : '')}
             />{' '}
-            In stock only
+            Available only
           </label>
           <button className="btn mobile-filter" onClick={() => setShow(false)}>
             Show products

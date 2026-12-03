@@ -39,13 +39,13 @@ export async function fingerprint(value) {
 }
 export const same = (a, b) =>
   a.id === b.id && a.type === b.type && (a.variant || '') === (b.variant || '');
-export function useQuote(cart, coupon) {
-  const requestKey = JSON.stringify([cart, coupon]);
+export function useQuote(cart) {
+  const requestKey = JSON.stringify(cart);
   const result = useLoad(
     async () => ({
       requestKey,
       quote: cart.length
-        ? await api('/quote', { method: 'POST', body: { items: cart, coupon } })
+        ? await api('/quote', { method: 'POST', body: { items: cart } })
         : null,
     }),
     [requestKey]
@@ -70,10 +70,6 @@ export function Summary({ quote, children }) {
               <b>{money(q.subtotal)}</b>
             </div>
             <div className="row between">
-              <span>Discount</span>
-              <b>− {money(q.discount)}</b>
-            </div>
-            <div className="row between">
               <span>Delivery</span>
               <b>{q.shipping ? money(q.shipping) : 'Free'}</b>
             </div>
@@ -82,9 +78,6 @@ export function Summary({ quote, children }) {
               <b>Total</b>
               <strong className="price big">{money(q.total)}</strong>
             </div>
-            <small>
-              Final prices are verified by the store before placing the order.
-            </small>
           </>
         )}
       </State>

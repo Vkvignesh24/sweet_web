@@ -1,48 +1,29 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  ShoppingBag,
-  CheckCircle,
-  Trash2,
-  ArrowRight,
-  ShieldCheck,
-} from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Trash2, ArrowRight } from 'lucide-react';
 import { useShop } from '../../store';
-import {
-  api,
-  Pic,
-  money,
-  Field,
-  State,
-  Empty,
-  useLoad,
-  Status,
-  date,
-  readLocal,
-} from '../../shared';
+import { Pic, money, State, Empty } from '../../shared';
 import { url } from '../../cards';
 import { same, useQuote, Summary } from '../../checkout.jsx';
 import './cart.css';
 import { productImage } from '../../imagery';
 function CartContent() {
   const { cart, all, update, catalog } = useShop();
-  const [code, setCode] = useState(''),
-    [coupon, setCoupon] = useState(
-      () => sessionStorage.getItem('bn-coupon') || ''
-    );
-  const quote = useQuote(cart, coupon);
+  const quote = useQuote(cart);
+  const count = cart.reduce((n, i) => n + i.quantity, 0);
   return (
     <main className="wrap section">
       <div className="page-title">
-        <div className="eyebrow">Your selections</div>
-        <h1>Shopping bag</h1>
-        <p>{cart.reduce((n, i) => n + i.quantity, 0)} items in your bag</p>
+        <h1>Your cart</h1>
+        <p>
+          {count} {count === 1 ? 'item' : 'items'}
+        </p>
       </div>
       {!cart.length ? (
         <>
           <Empty
-            title="Your bag is empty"
-            text="Find your favourites and add them to your bag."
+            title="Your cart is empty"
+            text="Find your favourites and add them to your cart."
           />
           <div className="center">
             <Link className="btn" to="/products">
@@ -53,13 +34,16 @@ function CartContent() {
       ) : (
         <div className="checkout-grid">
           <div className="panel stack">
-            <State {...catalog}>
-              {cart.map((i, index) => {
+            <State {...catalog} retry={catalog.reload}>
+              {cart.map((i) => {
                 const p = all.find((p) => p._id === i.id && p.type === i.type),
                   v = p?.variants?.find((v) => v._id === i.variant);
                 const line = quote.data?.items.find((x) => same(x, i));
                 return (
-                  <div className="cart-line" key={index}>
+                  <div
+                    className="cart-line"
+                    key={[i.type, i.id, i.variant].join(':')}
+                  >
                     <Pic
                       src={productImage(p).src}
                       alt={p?.name || 'Unavailable item'}
@@ -74,18 +58,13 @@ function CartContent() {
                       )}
                       <small>
                         {i.type === 'combo'
-                          ? `${p?.parts?.length || 0} product variants`
+                          ? `${p?.parts?.length || 0} products`
                           : v?.weight}
                       </small>
-                      {i.type === 'combo' &&
-                        p?.parts?.map((x) => (
-                          <small key={x.variant}>
-                            {x.name} · {x.weight} × {x.quantity}
-                          </small>
-                        ))}
                       <div className="qty">
                         <button
                           aria-label="Decrease quantity"
+                          disabled={i.quantity <= 1}
                           onClick={() => update(i, i.quantity - 1)}
                         >
                           −
@@ -128,33 +107,6 @@ function CartContent() {
             </State>
           </div>
           <Summary quote={quote}>
-            <form
-              className="row coupon-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setCoupon(code.trim());
-                sessionStorage.setItem('bn-coupon', code.trim());
-              }}
-            >
-              <input
-                aria-label="Coupon code"
-                placeholder="Coupon code"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-              />
-              <button className="btn outline">Apply</button>
-            </form>
-            {coupon && (
-              <button
-                className="link-button"
-                onClick={() => {
-                  setCoupon('');
-                  sessionStorage.removeItem('bn-coupon');
-                }}
-              >
-                Remove coupon {coupon}
-              </button>
-            )}
             <Link
               className={
                 'btn ' +
@@ -167,7 +119,7 @@ function CartContent() {
                   : '/cart'
               }
             >
-              Proceed to checkout <ArrowRight size={18} />
+              Checkout <ArrowRight size={18} />
             </Link>
             <Link className="text-link" to="/products">
               Continue shopping

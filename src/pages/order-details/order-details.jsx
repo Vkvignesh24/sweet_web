@@ -107,10 +107,12 @@ function OrderViewContent({ success = false }) {
                   <span>Subtotal</span>
                   <b>{money(o.subtotal)}</b>
                 </div>
-                <div className="row between">
-                  <span>Discount</span>
-                  <b>− {money(o.discount)}</b>
-                </div>
+                {o.discount > 0 && (
+                  <div className="row between">
+                    <span>Discount</span>
+                    <b>− {money(o.discount)}</b>
+                  </div>
+                )}
                 <div className="row between">
                   <span>Delivery charge</span>
                   <b>{money(o.shipping)}</b>

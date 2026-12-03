@@ -8,7 +8,7 @@ import { productImage } from './imagery';
 export const url = (p) =>
   `/${p.type === 'combo' ? 'combo' : 'product'}/${p.slug}`;
 export function ProductCard({ p }) {
-  const { add, toggle, wishlist } = useShop();
+  const { add, toggle, wishlist, cart } = useShop();
   const [selected, setSelected] = useState('');
   const variants = (p.variants || []).filter((v) => v.active !== false);
   const v =
@@ -33,11 +33,7 @@ export function ProductCard({ p }) {
           }
           widthHint={384}
         />
-        {p.type === 'combo' ? (
-          <span className="ribbon">Combo pack</span>
-        ) : p.bestSeller ? (
-          <span className="ribbon">Best seller</span>
-        ) : null}
+        {p.type === 'combo' ? <span className="ribbon">Combo pack</span> : null}
         {picture.illustrative && picture.src && (
           <span className="bn-illustrative">Illustrative photo</span>
         )}
@@ -69,14 +65,14 @@ export function ProductCard({ p }) {
             {variants.map((x) => (
               <option key={x._id} value={String(x._id)}>
                 {x.weight}
-                {!x.stock ? ' — out of stock' : ''}
+                {!x.stock ? ' — unavailable' : ''}
               </option>
             ))}
           </select>
         ) : (
           <small>
             {p.type === 'combo'
-              ? `${p.parts?.length || 0} included product variants`
+              ? `${p.parts?.length || 0} products`
               : v?.weight || 'Size to be announced'}
           </small>
         )}
@@ -95,7 +91,7 @@ export function ProductCard({ p }) {
         </div>
         {price > 0 && (
           <small className={'bn-stock ' + (stock ? 'in' : 'out')}>
-            {stock ? 'In stock' : 'Out of stock'}
+            {stock ? 'Available' : 'Unavailable'}
           </small>
         )}
         <button
@@ -104,8 +100,15 @@ export function ProductCard({ p }) {
           onClick={() => add(p, v)}
         >
           <ShoppingCart size={16} />
-          {!price ? 'Coming soon' : stock ? 'Add to cart' : 'Out of stock'}
+          {price && stock ? 'Add to cart' : 'Unavailable'}
         </button>
+        {cart.some(
+          (i) => i.id === p._id && (p.type === 'combo' || i.variant === v?._id)
+        ) && (
+          <Link className="text-link" to="/cart">
+            View cart
+          </Link>
+        )}
       </div>
     </article>
   );

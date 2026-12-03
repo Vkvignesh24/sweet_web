@@ -124,84 +124,11 @@ function Reviews({ product, load }) {
     </>
   );
 }
-function ProductNotes({ product: p, reviews, section, setSection }) {
-  const tabs = [
-    ['description', 'Description'],
-    ['ingredients', 'Ingredients & nutrition'],
-    ['storage', 'Storage & shelf life'],
-    ['reviews', 'Reviews'],
-  ];
-  const fields =
-    section === 'ingredients'
-      ? [
-          ['Ingredients', p.ingredients],
-          ['Nutrition', p.nutrition],
-          ['Allergens', p.allergens],
-          ['Food label', p.label],
-        ]
-      : [
-          ['Storage', p.storage],
-          ['Shelf life', p.shelfLife],
-        ];
-  return (
-    <section
-      className="item-notes"
-      id="product-information"
-      aria-label="Product information"
-    >
-      <div className="note-nav" aria-label="Information sections">
-        {tabs.map(([id, label]) => (
-          <button
-            key={id}
-            aria-pressed={section === id}
-            onClick={() => setSection(id)}
-          >
-            {label}
-            {id === 'reviews' && reviews.data?.total > 0
-              ? ' (' + reviews.data.total + ')'
-              : ''}
-          </button>
-        ))}
-      </div>
-      <div className="note-content" key={section}>
-        {section === 'description' ? (
-          <p>
-            {p.description ||
-              p.short ||
-              'Contact the store for more details about this product.'}
-          </p>
-        ) : section === 'reviews' ? (
-          <Reviews product={p} load={reviews} />
-        ) : fields.some(([, v]) => v) ? (
-          <dl>
-            {fields
-              .filter(([, v]) => v)
-              .map(([k, v]) => (
-                <React.Fragment key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </React.Fragment>
-              ))}
-          </dl>
-        ) : (
-          <p>
-            Contact the store for{' '}
-            {section === 'storage'
-              ? 'storage and shelf-life'
-              : 'ingredient and allergen'}{' '}
-            details. <Link to="/contact">Ask about this product</Link>
-          </p>
-        )}
-      </div>
-    </section>
-  );
-}
 function ProductView({ p }) {
   const { all, add, toggle, wishlist } = useShop();
   const nav = useNavigate();
   const [chosen, setChosen] = useState(''),
-    [qty, setQty] = useState(1),
-    [section, setSection] = useState('description');
+    [qty, setQty] = useState(1);
   const reviews = useLoad(
     () => api('/products/' + encodeURIComponent(p._id) + '/reviews'),
     [p._id]
@@ -253,13 +180,14 @@ function ProductView({ p }) {
             <a
               className="item-rating"
               href="#product-information"
-              onClick={() => setSection('reviews')}
+              onClick={() => {
+                document.getElementById('product-information').open = true;
+              }}
             >
               <Star size={15} />
               {reviews.data.average.toFixed(1)} · {reviews.data.total} reviews
             </a>
           )}
-          {p.short && <p>{p.short}</p>}
           <div className="item-price">
             <strong>{price > 0 ? money(price) : 'Price coming soon'}</strong>
             {price > 0 && old > price && (
@@ -308,11 +236,7 @@ function ProductView({ p }) {
             </div>
           )}
           <small className="availability">
-            {!price
-              ? 'Pricing to be confirmed'
-              : stock > 0
-                ? stock + ' available'
-                : 'Currently out of stock'}
+            {price > 0 && stock > 0 ? 'Available' : 'Unavailable'}
           </small>
           <div className="item-actions">
             <div className="qty">
@@ -351,24 +275,13 @@ function ProductView({ p }) {
           </button>
         </div>
       </div>
-      <ul className="item-benefits">
-        {[
-          [Leaf, 'Traditional pantry'],
-          [PackageCheck, combo ? 'Curated combo' : 'Choice of packs'],
-          [Wallet, 'Cash on delivery'],
-        ].map(([Icon, label]) => (
-          <li key={label}>
-            <Icon size={21} />
-            {label}
-          </li>
-        ))}
-      </ul>
-      <ProductNotes
-        product={p}
-        reviews={reviews}
-        section={section}
-        setSection={setSection}
-      />
+      <details className="panel review-disclosure" id="product-information">
+        <summary>
+          Customer reviews
+          {reviews.data?.total ? ' (' + reviews.data.total + ')' : ''}
+        </summary>
+        <Reviews product={p} load={reviews} />
+      </details>
       {!!related.length && (
         <section className="related-products">
           <h2>You may also like</h2>

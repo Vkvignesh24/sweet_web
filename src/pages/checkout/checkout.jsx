@@ -32,8 +32,7 @@ import './checkout.css';
 function CheckoutContent() {
   const { cart, setCart, user, ready, setUser, catalog } = useShop(),
     nav = useNavigate();
-  const coupon = sessionStorage.getItem('bn-coupon') || '';
-  const quote = useQuote(cart, coupon);
+  const quote = useQuote(cart);
   const [customer, setCustomer] = useState(blank),
     [save, setSave] = useState(false),
     [error, setError] = useState(''),
@@ -59,14 +58,12 @@ function CheckoutContent() {
       const signature = await fingerprint(
         JSON.stringify({
           items: cart,
-          coupon,
           customer,
           owner: user?.id || 'guest',
         })
       );
       const payload = JSON.stringify({
         items: cart,
-        coupon,
         customer,
         owner: user?.id || 'guest',
       });
@@ -93,7 +90,6 @@ function CheckoutContent() {
         method: 'POST',
         body: {
           items: cart,
-          coupon,
           customer,
           key: key.current,
           guestSecret: guest.current,
@@ -122,7 +118,6 @@ function CheckoutContent() {
         } catch {}
       }
       localStorage.removeItem('bn-pending');
-      sessionStorage.removeItem('bn-coupon');
       setCart([]);
       catalog.reload();
       nav('/order-success/' + order._id, { replace: true });
@@ -135,13 +130,11 @@ function CheckoutContent() {
   return (
     <main className="wrap section">
       <div className="page-title">
-        <div className="eyebrow">Safe & simple</div>
         <h1>Checkout</h1>
-        <p>Just a few details to complete your order.</p>
       </div>
       {!cart.length ? (
         <>
-          <Empty title="Your bag is empty" />
+          <Empty title="Your cart is empty" />
           <Link className="btn" to="/products">
             Shop products
           </Link>
