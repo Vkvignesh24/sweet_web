@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   SlidersHorizontal,
   Search,
+  X,
   Leaf,
   PackageCheck,
   ChevronRight,
@@ -87,6 +88,7 @@ function ListingContent({ mode = 'all' }) {
             value={search}
             onChange={(e) => set('q', e.target.value)}
           />
+          {search && <button type="button" className="search-clear" aria-label="Clear product search" onClick={() => set('q', '')}><X size={17} /></button>}
         </div>
         <button
           className="btn outline mobile-filter"

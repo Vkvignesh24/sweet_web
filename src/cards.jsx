@@ -1,10 +1,11 @@
 import './cards.css';
+import './ui-polish.css';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingCart } from 'lucide-react';
 import { useShop } from './store';
 import { Pic, money, Empty } from './shared';
-import { productImage } from './imagery';
+import { productImage, fallbackProductImage, shortCategoryLabel } from './imagery';
 export const url = (p) =>
   `/${p.type === 'combo' ? 'combo' : 'product'}/${p.slug}`;
 export function ProductCard({ p }) {
@@ -21,20 +22,25 @@ export function ProductCard({ p }) {
   const stock = p.type === 'combo' ? p.stock : v?.stock || 0;
   const picture = productImage(p);
   const saved = wishlist.includes(p._id);
+  const inCart = cart.some(i => String(i.id) === String(p._id) && (p.type === 'combo' || String(i.variant) === String(v?._id)));
+  const [failedImage, setFailedImage] = useState('');
+  const display = failedImage === picture.src ? fallbackProductImage(p) : picture;
   return (
     <article className="product-card">
       <Link to={url(p)} className="product-photo">
         <Pic
-          src={picture.src}
+          src={display.src}
           alt={
-            picture.illustrative
+            display.illustrative
               ? 'Illustrative ' + (p.categoryName || 'food') + ' photograph'
               : p.name
           }
-          widthHint={384}
+          widthHint={640}
+          sizes="(max-width: 600px) 50vw, (max-width: 1050px) 45vw, 360px"
+          onError={e => { if (display.src && display.src !== fallbackProductImage(p).src) setFailedImage(picture.src); else { const img=e.currentTarget; img.removeAttribute('srcset'); if (!img.src.endsWith('/image-placeholder.svg')) img.src='/image-placeholder.svg'; } }}
         />
         {p.type === 'combo' ? <span className="ribbon">Combo pack</span> : null}
-        {picture.illustrative && picture.src && (
+        {display.illustrative && display.src && (
           <span className="bn-illustrative">Illustrative photo</span>
         )}
       </Link>
@@ -51,11 +57,11 @@ export function ProductCard({ p }) {
         <Heart size={18} fill={saved ? 'currentColor' : 'none'} />
       </button>
       <div className="product-body">
-        <span className="tag">{p.categoryName}</span>
+        <span className="tag">{shortCategoryLabel(p.categoryName)}</span>
         <Link to={url(p)}>
           <h3>{p.name}</h3>
         </Link>
-        {p.type === 'single' && variants.length > 1 ? (
+        <div className="card-pack">{p.type === 'single' && variants.length > 1 ? (
           <select
             className="bn-card-size"
             aria-label={'Choose size for ' + p.name}
@@ -76,6 +82,7 @@ export function ProductCard({ p }) {
               : v?.weight || 'Size to be announced'}
           </small>
         )}
+        </div>
         <div className="bn-price-row">
           <strong className={'price ' + (!price ? 'price-unset' : '')}>
             {price > 0 ? money(price) : 'Price coming soon'}
@@ -89,26 +96,17 @@ export function ProductCard({ p }) {
             </>
           )}
         </div>
-        {price > 0 && (
-          <small className={'bn-stock ' + (stock ? 'in' : 'out')}>
-            {stock ? 'Available' : 'Unavailable'}
-          </small>
-        )}
-        <button
+        <small className={'bn-stock ' + (price > 0 && stock ? 'in' : 'out')}>
+          {price > 0 && stock ? 'Available' : 'Unavailable'}
+        </small>
+        {inCart ? <Link className="btn outline in-cart" to="/cart"><ShoppingCart size={16} /> View cart</Link> : <button
           className="btn outline"
           disabled={!price || !stock || (!v && p.type === 'single')}
           onClick={() => add(p, v)}
         >
           <ShoppingCart size={16} />
           {price && stock ? 'Add to cart' : 'Unavailable'}
-        </button>
-        {cart.some(
-          (i) => i.id === p._id && (p.type === 'combo' || i.variant === v?._id)
-        ) && (
-          <Link className="text-link" to="/cart">
-            View cart
-          </Link>
-        )}
+        </button>}
       </div>
     </article>
   );

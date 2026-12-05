@@ -76,7 +76,7 @@ function ProfileContent() {
         {user.addresses?.map((a, i) => (
           <div className="row between" key={i}>
             <p>
-              {a.address}, {a.city} {a.pin}
+              {[a.address, a.area, a.city, a.state, a.pin].filter(Boolean).join(', ')}
             </p>
             <button
               className="btn danger"

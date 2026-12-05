@@ -6,6 +6,8 @@ import {
   Trash2,
   ArrowRight,
   ShieldCheck,
+  MapPin,
+  LocateFixed,
 } from 'lucide-react';
 import { useShop } from '../../store';
 import {
@@ -29,6 +31,7 @@ import {
   blank,
 } from '../../checkout.jsx';
 import './checkout.css';
+import { INDIA_STATES } from '../../india-states.js';
 function CheckoutContent() {
   const { cart, setCart, user, ready, setUser, catalog } = useShop(),
     nav = useNavigate();
@@ -36,7 +39,10 @@ function CheckoutContent() {
   const [customer, setCustomer] = useState(blank),
     [save, setSave] = useState(false),
     [error, setError] = useState(''),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [locating, setLocating] = useState(false),
+    [locationError, setLocationError] = useState('');
+  const locationRequest = useRef(0);
   const key = useRef(randomId());
   const guest = useRef(randomId());
   const attempt = useRef(null);
@@ -49,9 +55,28 @@ function CheckoutContent() {
       }));
   }, [user]);
   const update = (k, v) => setCustomer((c) => ({ ...c, [k]: v }));
+  function captureLocation() {
+    setLocationError('');
+    if (!navigator.geolocation) {
+      setLocationError('Location is unavailable. You can still enter your address manually.');
+      return;
+    }
+    const request = ++locationRequest.current;
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      if (request !== locationRequest.current) return;
+      if (!Number.isFinite(coords.accuracy) || coords.accuracy > 100000) { setLocating(false); setLocationError('Location is too imprecise. Try again or continue manually.'); return; }
+      update('location', { latitude: coords.latitude, longitude: coords.longitude, accuracy: coords.accuracy });
+      setLocating(false);
+    }, (err) => {
+      if (request !== locationRequest.current) return;
+      setLocating(false);
+      setLocationError(err.code === 1 ? 'Location permission denied. Enter your address manually or enable location permission.' : 'Could not get your location. Try again or continue with your address.');
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }
   async function submit(e) {
     e.preventDefault();
-    if (busy || !ready || quote.loading || !quote.data || quote.error) return;
+    if (busy || locating || !ready || quote.loading || !quote.data || quote.error) return;
     setError('');
     setBusy(true);
     try {
@@ -156,11 +181,15 @@ function CheckoutContent() {
                   <select
                     defaultValue=""
                     onChange={(e) => {
+                      locationRequest.current++;
+                      setLocating(false);
+                      setLocationError('');
                       if (e.target.value !== '')
                         setCustomer({
                           ...blank,
                           ...user.addresses[Number(e.target.value)],
                         });
+                      else setCustomer({ ...blank, name: user.name, email: user.email });
                     }}
                   >
                     <option value="">Enter a new address</option>
@@ -172,30 +201,26 @@ function CheckoutContent() {
                   </select>
                 </Field>
               )}
-              <div className="form-grid">
-                {[
-                  ['name', 'Full name'],
-                  ['phone', 'Mobile number'],
-                  ['email', 'Email (optional)'],
-                  ['address', 'House / street / area'],
-                  ['city', 'City'],
-                  ['state', 'State'],
-                  ['pin', 'PIN code'],
-                  ['instructions', 'Delivery notes (optional)'],
-                ].map(([k, l]) => (
-                  <Field
-                    key={k}
-                    label={l}
-                    type={
-                      k === 'email' ? 'email' : k === 'phone' ? 'tel' : 'text'
-                    }
-                    required={!['email', 'instructions'].includes(k)}
-                    maxLength={300}
-                    pattern={k === 'pin' ? '[0-9]{6}' : undefined}
-                    value={customer[k]}
-                    onChange={(e) => update(k, e.target.value)}
-                  />
-                ))}
+              <p className="delivery-hint">Enter the recipient’s complete delivery address. Fields marked * are required.</p>
+              <div className="form-grid delivery-fields">
+                <Field label="Recipient name *" required maxLength={100} minLength={2} autoComplete="shipping name" value={customer.name} onChange={e => update('name', e.target.value)} />
+                <Field label="Mobile number *" required type="tel" inputMode="tel" maxLength={18} pattern="(?:\+91[ ]?|91[ ]?|0)?[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number, optionally with +91" autoComplete="shipping tel" placeholder="9876543210" value={customer.phone} onChange={e => update('phone', e.target.value)} />
+                <div className="delivery-wide"><Field label="Email (optional)" type="email" maxLength={254} autoComplete="email" value={customer.email} onChange={e => update('email', e.target.value)} /></div>
+                <div className="delivery-wide"><Field label="House / plot / street address *" required minLength={3} maxLength={180} placeholder="12, Gandhi Street or plot / building name" autoComplete="shipping address-line1" value={customer.address} onChange={e => update('address', e.target.value)} /></div>
+                <Field label="Area / village *" required minLength={2} maxLength={120} placeholder="Sellur" autoComplete="shipping address-line2" value={customer.area || ''} onChange={e => update('area', e.target.value)} />
+                <Field label="City / town *" required minLength={2} maxLength={100} autoComplete="shipping address-level2" value={customer.city} onChange={e => update('city', e.target.value)} />
+                <Field label="State *"><select required autoComplete="shipping address-level1" value={INDIA_STATES.includes(customer.state) ? customer.state : ''} onChange={e => update('state',e.target.value)}><option value="">Select state</option>{INDIA_STATES.map(s=><option key={s} value={s}>{s}</option>)}</select></Field>
+                <Field label="PIN code *" required inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} autoComplete="shipping postal-code" placeholder="625001" value={customer.pin} onChange={e => update('pin', e.target.value.replace(/[^0-9]/g, ''))} />
+                <div className="delivery-wide"><Field label="Landmark / delivery notes (optional)" maxLength={300} placeholder="Near a school, gate or other landmark" value={customer.instructions} onChange={e => update('instructions', e.target.value)} /></div>
+              </div>
+              <div className="delivery-location stack">
+                <div><b><MapPin size={18} /> Share delivery location (optional)</b><p className="delivery-hint">Use GPS only when you are at the delivery address. Your written address is still required.</p></div>
+                <div className="row delivery-location-actions">
+                  <button type="button" className="btn outline" onClick={captureLocation} disabled={locating}><LocateFixed size={17} /> {locating ? 'Finding location…' : customer.location ? 'Update GPS location' : 'Use current location'}</button>
+                  {(customer.location || locating) && <button type="button" className="text-link" onClick={() => { locationRequest.current++; setLocating(false); update('location', null); setLocationError(''); }}>Remove / stop</button>}
+                </div>
+                {customer.location && <div className="delivery-gps-result"><CheckCircle size={17} /><span>Location attached · approx. {Math.round(customer.location.accuracy)} m accuracy</span><a className="text-link" target="_blank" rel="noopener noreferrer" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(customer.location.latitude + ',' + customer.location.longitude)}>View map</a></div>}
+                {locationError && <p role="status" className="delivery-hint">{locationError}</p>}
               </div>
               {user && (
                 <label className="row">
@@ -239,7 +264,7 @@ function CheckoutContent() {
             <button
               className="btn"
               disabled={
-                busy || !ready || quote.loading || !!quote.error || !quote.data
+                busy || locating || !ready || quote.loading || !!quote.error || !quote.data
               }
             >
               {busy ? 'Placing order…' : 'Place order'} <ArrowRight size={18} />

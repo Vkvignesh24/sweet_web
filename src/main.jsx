@@ -54,6 +54,7 @@ import './style.css';
 import './refresh.css';
 import '@fontsource-variable/dm-sans/wght.css';
 import './light-theme.css';
+import './ui-polish.css';
 import { MobileMenu } from './mobile-menu';
 function Header() {
   const { cart, wishlist, settings, data } = useShop(),

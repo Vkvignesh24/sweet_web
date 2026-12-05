@@ -11,3 +11,11 @@
 .page-checkout .summary {
   max-width: 100%;
 }
+.page-checkout .delivery-wide { grid-column: 1/-1; min-width:0; }
+.page-checkout .delivery-hint { color: #596653; font-size: 13px; line-height:1.55; }
+.page-checkout .delivery-location { padding: 15px; border: 1px solid #dce5d2; border-radius: 12px; background: #f4f7ef; }
+.delivery-location b, .delivery-gps-result { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.delivery-gps-result { font-size: 13px; color:#365b35; }
+.delivery-location-actions { flex-wrap:wrap; }
+.page-checkout .delivery-fields input { width:100%; min-width:0; }
+@media(max-width:600px){ .page-checkout .delivery-fields {grid-template-columns:minmax(0,1fr);} .page-checkout .delivery-location-actions .btn{width:100%;} }

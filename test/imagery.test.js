@@ -33,3 +33,4 @@ test('old cartoon artwork is not a real product image', () =>
   assert.equal(realImage('/images/instant-flour-mix.svg'), false));
 test('responsive local photo has smaller image candidate', () =>
   assert.match(localSet(editorial.flour), /384w/));
+test('flour category always displays the corrected food photograph',()=>assert.equal(categoryImage({slug:'instant-flour-mix',image:'https://example.com/laptop.jpg'}),editorial.flour));

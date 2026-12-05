@@ -90,6 +90,8 @@ export const blank = {
   phone: '',
   email: '',
   address: '',
+  area: '',
+  location: null,
   city: '',
   state: 'Tamil Nadu',
   pin: '',

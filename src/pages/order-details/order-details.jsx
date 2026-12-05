@@ -131,8 +131,7 @@ function OrderViewContent({ success = false }) {
               <p>
                 {o.customer.name}
                 <br />
-                {o.customer.address}, {o.customer.city}, {o.customer.state}{' '}
-                {o.customer.pin}
+                {[o.customer.address, o.customer.area, o.customer.city, o.customer.state, o.customer.pin].filter(Boolean).join(', ')}
                 <br />
                 {o.customer.phone}
                 {o.customer.email && (

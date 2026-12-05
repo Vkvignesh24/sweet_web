@@ -25,6 +25,8 @@ export function realImage(src) {
   );
 }
 export function categoryImage(category) {
+  // The deployed flour category has an unrelated uploaded laptop photo.
+  if (category?.slug === 'instant-flour-mix') return editorial.flour;
   return realImage(category?.image)
     ? category.image
     : bySlug[category?.slug] || editorial.collection;
@@ -32,6 +34,9 @@ export function categoryImage(category) {
 export function productImage(product) {
   const actual = product?.images?.find(realImage);
   if (actual) return { src: actual, illustrative: false };
+  return fallbackProductImage(product);
+}
+export function fallbackProductImage(product) {
   const serving = {
     'multimillet-dosa-mix': 'dosa',
     'peanut-laddus': 'laddu',
@@ -85,7 +90,13 @@ export function categoryLabel(category) {
 }
 export function categoryTile(category) {
   const tile = tiles[category.slug]?.[0];
+  if (category.slug === 'instant-flour-mix') return '/images/pantry-flour.webp';
   return !realImage(category.image) && tile
     ? '/images/pantry-' + tile + '.webp'
     : categoryImage(category);
+}
+
+export function shortCategoryLabel(name) {
+  const i = originalNames.indexOf(name);
+  return i < 0 ? (name || 'Products') : Object.values(tiles)[i][1];
 }
